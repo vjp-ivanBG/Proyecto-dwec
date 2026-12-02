@@ -1,15 +1,5 @@
 let agenda = null;
 
-fetch("../datos/eventos.json")
-    .then((respuesta) => respuesta.json())
-    .then((lista) => {
-
-        agenda = Agenda.desdeDatos(lista);
-
-        actualizar();
-
-    });
-
 import { Agenda } from "./agenda.js";
 
 import {
@@ -21,6 +11,9 @@ const resumen = document.querySelector("#resumen");
 
 const panel =
     document.querySelector("#estadisticas");
+
+const estadoCarga =
+    document.querySelector("#estadoCarga");
 
 let textoBuscado = "";
 let criterio = "ninguno";
@@ -170,4 +163,53 @@ function pintarEstadisticas() {
     }
 }
 
-actualizar();
+function esperar(ms) {
+    return new Promise(resolve =>
+        setTimeout(resolve, ms)
+    );
+}
+
+async function cargarEventos() {
+
+    const respuesta =
+        await fetch("datos/eventos.json");
+
+    if (!respuesta.ok) {
+        throw new Error(
+            "Error " + respuesta.status
+        );
+    }
+
+    return await respuesta.json();
+}
+async function iniciar() {
+
+    estadoCarga.textContent = "Cargando...";
+
+    try {
+
+        await esperar(2000);
+
+        const lista =
+            await cargarEventos();
+
+        console.log(lista);
+
+        agenda =
+            Agenda.desdeDatos(lista);
+
+        estadoCarga.textContent = "";
+
+        actualizar();
+
+    } catch (error) {
+
+        console.error(error);
+
+        estadoCarga.textContent =
+            "No se pudieron cargar los eventos.";
+
+    }
+}
+
+iniciar();
