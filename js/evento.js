@@ -28,4 +28,10 @@ export class Evento {
     descripcion() {
         return `${this.nombre} - ${this.categoria} - ${this.precio} €`;
     }
+
+    get fechaLegible() {
+
+    return new Date(this.fecha)
+        .toLocaleDateString("es-ES");
+    }
 }

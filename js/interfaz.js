@@ -6,6 +6,11 @@ import {
     ordenar
 } from "./logica.js";
 
+document.querySelector("#ordenNumero")
+.addEventListener("click", () =>
+    elegirOrden("plazas")
+);
+
 const listado = document.querySelector("#listado");
 const resumen = document.querySelector("#resumen");
 
@@ -38,6 +43,24 @@ function crearTarjeta(evento) {
     const precio = document.createElement("p");
     precio.textContent = "Precio: " + evento.precio + " €";
 
+    fecha.textContent =
+    "Fecha: " + evento.fechaLegible;
+
+    const hoy = new Date();
+    const fechaEvento =
+    new Date(evento.fecha);
+
+    const diferencia =
+    fechaEvento - hoy;
+
+    if (
+    diferencia > 0 &&
+    diferencia < 30 * 24 * 60 * 60 * 1000
+    )   
+    {
+    tarjeta.classList.add("reciente");
+    }
+
     tarjeta.append(titulo);
     tarjeta.append(categoria);
     tarjeta.append(lugar);
@@ -55,7 +78,8 @@ function pintar(lista) {
         listado.append(crearTarjeta(evento));
     }
 
-    resumen.textContent = lista.length + " eventos";
+    resumen.textContent =
+    `Mostrando ${lista.length} de ${agenda.total} eventos`;
 }
 
 function actualizar() {

@@ -48,5 +48,26 @@ Cada evento contiene:
 2. leerCookie
 3. elegirOrden
 
+# Sprint 2
+
+## Módulos
+
+- datos/eventos.json: datos externos.
+- evento.js: clase Evento.
+- agenda.js: clase Agenda.
+- logica.js: funciones auxiliares.
+- interfaz.js: interacción con la página.
+
+## Clases
+
+### Evento
+Representa un evento.
+
+### Agenda
+Gestiona la colección de eventos.
+
+## Datos
+
+Los datos se cargan desde eventos.json mediante fetch y async/await.
 ```bash
 node app.js

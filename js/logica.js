@@ -167,9 +167,17 @@ export function ordenar(lista, criterio) {
     const copia = [...lista];
 
     if (criterio === "nombre") {
+
         copia.sort((a, b) =>
             a.nombre.localeCompare(b.nombre)
         );
+
+    } else if (criterio === "plazas") {
+
+        copia.sort((a, b) =>
+            a.plazas - b.plazas
+        );
+
     }
 
     return copia;
